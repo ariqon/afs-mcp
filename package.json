@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build:index": "python3 scripts/extract_pdfs.py && tsx scripts/build_index.ts",
-    "test:search": "tsx scripts/smoke_search.ts"
+    "build:gdp-index": "tsx scripts/build_gdp_corpus.ts",
+    "test:search": "tsx scripts/smoke_search.ts",
+    "test:gdp-search": "tsx scripts/smoke_gdp_search.ts"
   },
   "keywords": [],
   "author": "",
