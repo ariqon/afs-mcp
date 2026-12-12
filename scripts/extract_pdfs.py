@@ -36,6 +36,14 @@ def slugify(value: str) -> str:
 
 
 def afs_number(file_name: str, text: str) -> str | None:
+    # In "...-andring-i-afs2023-11-afs2024-4", the first number
+    # identifies the amended regulation, the second the amendment.
+    target = re.search(r"(?:andring|ändring)-i-afs20\d{2}-\d+-", file_name, re.I)
+    if target:
+        amendment = re.match(r"afs(20\d{2})-(\d+)", file_name[target.end():], re.I)
+        if amendment:
+            return f"AFS {amendment.group(1)}:{amendment.group(2)}"
+
     match = re.search(r"afs[-\s]*(20\d{2})[-:\s]*(\d+)", file_name, re.I)
     if match:
         return f"AFS {match.group(1)}:{match.group(2)}"
