@@ -147,6 +147,16 @@ def chunk_pages(doc_id: str, title: str, number: str | None, pages: list[dict]) 
     return chunks
 
 
+# These IDs were published before the amendment number parser was fixed.
+# Keep existing citations resolvable across full corpus rebuilds.
+PUBLISHED_AMENDMENT_IDS = {
+    "AFS 2024:1": "afs2023-3-amendment",
+    "AFS 2024:2": "afs2023-4-amendment",
+    "AFS 2024:3": "afs2023-10-amendment",
+    "AFS 2024:4": "afs2023-11-amendment",
+}
+
+
 def extract_pdf(path: Path) -> tuple[dict, list[dict]]:
     with pdfplumber.open(path) as pdf:
         pages = [
@@ -164,6 +174,9 @@ def extract_pdf(path: Path) -> tuple[dict, list[dict]]:
     doc_id = f"{base_id}-{suffix}" if suffix in {"consolidated", "amendment", "key"} else base_id
     if not number:
         doc_id = slugify(path.stem)
+
+    if suffix == "amendment" and number:
+        doc_id = PUBLISHED_AMENDMENT_IDS.get(number, doc_id)
 
     document = {
         "id": doc_id,
